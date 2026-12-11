@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hog's Breath Barber Shop | Dublin, CA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;900&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e8;--card:#fffdf8;--ink:#14233b;--navy:#0d1729;--gold:#c8a25c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--ink);font:1.1rem/1.7 "Source Sans 3",sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1}
+h1{font-size:clamp(3rem,9vw,6.5rem);color:#fff}
+h2{font-size:clamp(2.4rem,5vw,3.6rem);text-align:center;margin-bottom:3rem}
+h2::after{content:"";display:block;width:90px;height:3px;background:var(--gold);margin:1rem auto 0}
+nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;justify-content:safe center;gap:2rem;padding:1rem;overflow-x:auto}
+a{color:inherit}
+nav a{text-decoration:none}
+header{background:radial-gradient(circle at 50% 0,#24385c,#0d1729 70%);color:#e9e4d8;text-align:center;padding:6rem 1.5rem}
+header p{margin:1.5rem auto;font-size:1.3rem}
+.btn{display:inline-block;margin:.4rem;padding:.9rem 2rem;border:2px solid var(--gold);text-decoration:none;font-weight:700}
+.btn.main{background:var(--gold);color:#0d1729}
+.pole{height:16px;background:repeating-linear-gradient(135deg,#a8242c 0 20px,#fff 20px 40px,#1f4e9c 40px 60px,#fff 60px 80px)}
+.wrap{max-width:1100px;margin:auto;padding:0 1.5rem}
+section{padding-block:6.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:2rem}
+.card{background:var(--card);padding:2rem;border-top:4px solid var(--gold);box-shadow:0 10px 30px #14233b1a;text-align:center;transition:transform .25s}
+.card:hover{transform:translateY(-8px)}
+.slot{position:relative;aspect-ratio:1;border:2px dashed var(--gold);display:grid;place-items:center;text-align:center;overflow:hidden;margin-bottom:1rem}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--card);z-index:1}
+.logo{width:150px;margin:0 auto 2rem}
+.row{display:flex;justify-content:space-between;padding:.9rem 0;border-bottom:1px solid #c8a25c88}
+.row.now{color:#a8242c;font-weight:700}
+iframe{width:100%;height:380px;border:0;margin-top:2rem}
+footer{background:var(--navy);color:#e9e4d8;text-align:center;padding:3rem 1rem}
+</style>
+</head>
+<body>
+<nav><a href="#services">Services</a><a href="#barbers">Barbers</a><a href="#gallery">Gallery</a><a href="#hours">Hours</a><a href="#visit">Visit</a></nav>
+<div class="pole"></div>
+<header>
+  <figure class="slot logo"><img src="logo.png" alt="Shop logo" onerror="this.remove()"><figcaption>Add logo.png</figcaption></figure>
+  <h1>Hog’s Breath Barber Shop</h1>
+  <p>Haircuts, fades and beard work in Dublin. Cash only.</p>
+  <a class="btn main" href="tel:+19258294257">Call (925) 829-4257</a>
+  <a class="btn" href="#barbers">Meet the barbers</a>
+  <p id="status"></p>
+</header>
+<div class="pole"></div>
+
+<main class="wrap">
+  <section id="services">
+    <h2>Services</h2>
+    <div class="grid">
+      <div class="card"><h3>Haircuts</h3><p>Call for price</p></div>
+      <div class="card"><h3>Fades and line-ups</h3><p>Call for price</p></div>
+      <div class="card"><h3>Beard work</h3><p>Call for price</p></div>
+    </div>
+  </section>
+  <section id="barbers"><h2>Our barbers</h2><div class="grid" id="team"></div></section>
+  <section id="gallery"><h2>Gallery</h2><div class="grid" id="photos"></div></section>
+  <section id="hours"><h2>Opening hours</h2><div id="week"></div></section>
+  <section id="visit">
+    <h2>Visit us</h2>
+    <p style="text-align:center">7984 Amador Valley Blvd, Dublin, CA 94568</p>
+    <iframe title="Map" src="https://www.google.com/maps?q=7984+Amador+Valley+Blvd,+Dublin,+CA+94568&output=embed"></iframe>
+  </section>
+</main>
+<footer>Hog’s Breath Barber Shop · Dublin, California</footer>
+
+<script>
+const OPEN = 9, CLOSE = 18;
+const barbers = [
+  ["Barber 1", "Mon, Tue, Wed, Thu, Fri", "9 am to 5 pm"],
+  ["Barber 2", "Wed, Thu, Fri, Sat",      "10 am to 6 pm"],
+  ["Barber 3", "Sat, Sun, Mon",           "9 am to 6 pm"]
+];
+const $ = id => document.getElementById(id);
+const p = Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",weekday:"short",hour:"numeric",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+const slot = (file,label) => `<figure class="slot"><img src="${file}" alt="${label}" onerror="this.remove()"><figcaption>${label}<br>Add ${file}</figcaption></figure>`;
+
+$("status").textContent = +p.hour >= OPEN && +p.hour < CLOSE ? "Open now until 6 pm" : "Closed right now";
+$("team").innerHTML = barbers.map(([n,d,t],i) => `<article class="card">${slot(`barber${i+1}.jpg`,n)}<h3>${n}</h3><p>${d}</p><p>${t}</p><p><b>${d.includes(p.weekday)?"Scheduled today":"Off today"}</b></p></article>`).join("");
+$("photos").innerHTML = ["Shop front","Inside the shop","The chairs","A recent haircut","A fade","The team"].map((l,i)=>slot(`photo${i+1}.jpg`,l)).join("");
+$("week").innerHTML = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d => `<div class="row ${d===p.weekday?"now":""}"><span>${d}</span><span>9 am to 6 pm</span></div>`).join("");
+</script>
+</body>
+</html>
